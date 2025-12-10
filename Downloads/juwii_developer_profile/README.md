@@ -1,7 +1,7 @@
 
-  # Build Digital Developer Portfolio
+  # 3D Developer Profile
 
-  This is a code bundle for Build Digital Developer Portfolio. The original project is available at https://www.figma.com/design/CADfEp2xHTUG0zte5enXLc/Build-Digital-Developer-Portfolio.
+  This is a code bundle for 3D Developer Profile. The original project is available at https://www.figma.com/design/2hqLnHnkg3tD64HgAit713/3D-Developer-Profile.
 
   ## Running the code
 

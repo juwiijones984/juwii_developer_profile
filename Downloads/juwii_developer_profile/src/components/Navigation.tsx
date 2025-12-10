@@ -1,102 +1,65 @@
 import { motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { User } from 'lucide-react';
 
 interface NavigationProps {
   activeSection: string;
+  onProfileClick: () => void;
 }
 
-export function Navigation({ activeSection }: NavigationProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' },
-  ];
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: 'smooth' });
-    setIsOpen(false);
+export function Navigation({ activeSection, onProfileClick }: NavigationProps) {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-40 bg-[#0A0A0A]/80 backdrop-blur-lg border-b border-gray-800"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="text-xl font-orbitron bg-gradient-to-r from-[#00BFA6] to-[#00B8D9] bg-clip-text text-transparent cursor-pointer"
-              onClick={() => scrollToSection('home')}
-            >
-              JJS
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="relative group"
-                >
-                  <span className={`transition-colors ${
-                    activeSection === item.id ? 'text-[#00BFA6]' : 'text-gray-300 hover:text-white'
-                  }`}>
-                    {item.label}
-                  </span>
-                  {activeSection === item.id && (
-                    <motion.div
-                      layoutId="activeSection"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-[#00BFA6] to-[#00B8D9]"
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden text-gray-300 hover:text-white"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, x: '100%' }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: '100%' }}
-          className="fixed inset-0 z-30 bg-[#0A0A0A] md:hidden pt-20"
+    <motion.nav 
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      className="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10"
+    >
+      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        {/* Profile & Initials */}
+        <button
+          onClick={onProfileClick}
+          className="flex items-center gap-3 group hover:scale-105 transition-transform"
         >
-          <div className="flex flex-col items-center space-y-8 px-4">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-2xl ${
-                  activeSection === item.id ? 'text-[#00BFA6]' : 'text-gray-300'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center overflow-hidden border-2 border-white/20 group-hover:border-white/40 transition-colors">
+            <img src="/profile-picture-BhYZs6sw.jpg" alt="Profile" className="w-full h-full object-cover" />
           </div>
-        </motion.div>
-      )}
-    </>
+          <span className="text-white text-xl tracking-wider">JJS</span>
+        </button>
+
+        {/* Navigation Items */}
+        <div className="flex items-center gap-8 relative">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className="relative text-white/70 hover:text-white transition-colors"
+            >
+              {item.label}
+              {activeSection === item.id && (
+                <motion.div
+                  layoutId="activeSection"
+                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+    </motion.nav>
   );
 }
